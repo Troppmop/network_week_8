@@ -76,13 +76,7 @@ def convert_bin_ip(bin_ip):
     fourth = str(bin_to_dec(bin_ip[24:]))
     return first + '.' + second  + '.'  + third  + '.' + fourth
 
-def calculate_network(ip, mask):
-    network = ''
-    
-    bin_ip = convert_ip(ip)
-    bin_mask = convert_ip(mask)
-
-
+def get_cidr(bin_mask):
     cidr = 0
 
     for digit in bin_mask:
@@ -90,7 +84,17 @@ def calculate_network(ip, mask):
             cidr += 1
         else:
             break
+    return cidr
+
+def calculate_network(ip, mask):
+    network = ''
     
+    bin_ip = convert_ip(ip)
+    bin_mask = convert_ip(mask)
+
+
+    
+    cidr = get_cidr(bin_mask)
 
     host_bits = 32 - cidr
 
