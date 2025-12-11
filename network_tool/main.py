@@ -1,4 +1,4 @@
-from core import output_string, utils
+from core import utils
 
 TZ = "347662413"
 
@@ -9,16 +9,15 @@ def main():
         mask = input("Enter mask: ")
 
         if utils.validate_ip(ip) and utils.validate_mask(mask):
-            network, broadcast, host_count, CIDR = utils.calculate_network(ip, mask)
+            network, broadcast, host_count, cidr = utils.calculate_network(ip, mask)
 
-            net_class = utils.identify_class(CIDR)
-
-            output_content = utils.arrange_content(ip, mask, net_class, network, broadcast, host_count, CIDR)
-
-            #utils.save_to_file(ip, output_content, TZ)
-            print(output_content)
-            active = False
             
+
+            output_content = utils.arrange_content(ip, mask, network, broadcast, host_count, cidr)
+
+            utils.save_to_file(ip, output_content, TZ)
+            active = False
+
         else:
             print("Input is incorrect, try again \n")    
 
